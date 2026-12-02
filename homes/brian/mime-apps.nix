@@ -63,8 +63,8 @@
         # pdf - cosmic reader
         "application/pdf" = pdf;
 
-        # discord - vesktop
-        "x-scheme-handler/discord" = "vesktop.desktop";
+        # discord - nixcord
+        "x-scheme-handler/discord" = "discord.desktop";
       };
   };
 }

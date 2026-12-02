@@ -20,6 +20,10 @@
     niri.url = "github:sodiboo/niri-flake";
     subtui.url = "github:MattiaPun/SubTUI";
     latchshot.url = "github:so1ve/latchshot";
+    nixcord = {
+      url = "github:kaylorben/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -34,6 +38,7 @@
       niri,
       subtui,
       latchshot,
+      nixcord,
       ...
     }@inputs:
     let
@@ -72,6 +77,7 @@
               home-manager.backupFileExtension = "bak";
               home-manager.sharedModules = [
                 niri.homeModules.niri
+                nixcord.homeModules.nixcord
               ];
               home-manager.extraSpecialArgs = {
                 inherit inputs;

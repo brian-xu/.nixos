@@ -10,6 +10,7 @@
   ];
 
   programs.firefox.enable = true;
+  programs.nixcord.enable = true;
 
   home.sessionPath = [
     "$HOME/.local/bin"
@@ -27,7 +28,6 @@
     # desktop apps
     inputs.subtui.packages.${pkgs.system}.subtui
     mpv
-    vesktop
     pkgs.unstable.obsidian
     evolution
     godot-mono
