@@ -51,9 +51,9 @@
         email = "brian@brian-xu.com";
       };
       url."git@github.com:".insteadOf = "https://github.com/";
+      push.autoSetupRemote = true;
     };
-    extraConfig.push.autoSetupRemote = true;
   };
 
-  home.stateVersion = "26.05"; # Please read the comment before changing.
+  home.stateVersion = "26.11"; # Please read the comment before changing.
 }
