@@ -7,6 +7,7 @@
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  systemd.services.NetworkManager-wait-online.serviceConfig.TimeoutSec = "10";
 
   time.timeZone = "America/Los_Angeles";
 
