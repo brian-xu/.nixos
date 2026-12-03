@@ -5,6 +5,13 @@
   # Enable the COSMIC login manager
   services.displayManager.cosmic-greeter.enable = true;
 
+  security.pam.services.greetd-greeter.text = ''
+    auth     required pam_permit.so
+    account  required pam_permit.so
+    password required pam_permit.so
+    session  required pam_permit.so
+  '';
+
   # Enable the COSMIC desktop environment
   services.desktopManager.cosmic.enable = true;
 
