@@ -15,7 +15,6 @@
       "sudo"
       "su"
       "polkit-1"
-      "cosmic-greeter"
     ];
   };
   security.pam.services.login.fprintAuth = true;
