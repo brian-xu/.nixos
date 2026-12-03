@@ -32,6 +32,9 @@
   hardware.fw-fanctrl.enable = true;
   hardware.fw-fanctrl.config.defaultStrategy = "agile";
 
+  systemd.targets.network-online.wantedBy = lib.mkForce [ ];
+  systemd.services.NetworkManager-wait-online.wantedBy = lib.mkForce [ ];
+
   environment.systemPackages = with pkgs; [
     framework-tool
     framework-tool-tui
