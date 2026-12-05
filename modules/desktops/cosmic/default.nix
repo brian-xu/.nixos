@@ -5,16 +5,7 @@
   # Enable the COSMIC login manager
   services.displayManager.cosmic-greeter.enable = true;
 
-  # greetd starts the greeter session with the hardcoded "greetd-greeter"
-  # PAM service, which NixOS does not define. Without it the stack is
-  # empty, pam_setcred returns PAM_IGNORE, and greetd aborts with
-  # "unable to start greeter: ... pam_setcred: IGNORE", leaving boot
-  # stuck at "Reached target Graphical Interface".
-  # The session stack must include pam_systemd: it registers a logind
-  # session for the greeter user and exports XDG_RUNTIME_DIR, which
-  # cosmic-comp needs to create its Wayland socket. Without it the
-  # greeter child gets no WAYLAND_DISPLAY, winit falls back to X11 and
-  # cosmic-greeter panics with XOpenDisplayFailed.
+  # add pam service for COSMIC boot
   security.pam.services.greetd-greeter.text = ''
     auth     required pam_permit.so
     account  required pam_permit.so

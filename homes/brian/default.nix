@@ -36,8 +36,6 @@
     uv
     ruff
     prek
-    terraform
-    just
     nodejs_22
     pkgs.unstable.mistral-vibe
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.csharpier
