@@ -24,6 +24,8 @@
       url = "github:kaylorben/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    treefmt-nix.url = "github:numtide/treefmt-nix";
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
@@ -39,21 +41,12 @@
       subtui,
       latchshot,
       nixcord,
+      treefmt-nix,
+      llm-agents,
       ...
     }@inputs:
     let
       lib = nixpkgs.lib.extend (_: _: import ./lib { inherit (nixpkgs) lib; });
-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      csharpier = pkgs.writeShellApplication {
-        name = "csharpier";
-        runtimeInputs = [
-          pkgs.dotnet-sdk
-          pkgs.csharpier
-        ];
-        text = ''
-          csharpier "$@"
-        '';
-      };
     in
     {
       nixosConfigurations = {
@@ -86,10 +79,6 @@
             }
           ];
         };
-      };
-
-      packages.x86_64-linux = {
-        inherit csharpier;
       };
     };
 }

@@ -1,11 +1,13 @@
 {
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
 let
   zed = pkgs.unstable.zed-editor-fhs;
+  vibe = pkgs.mistral-vibe;
 in
 {
   programs.zed-editor = {
@@ -32,13 +34,18 @@ in
 
       agent_servers = {
         "mistral-vibe" = {
+          type = "custom";
+          command = lib.getExe' vibe "vibe-acp";
+          args = [ ];
+          env = {
+            LD_LIBRARY_PATH = "";
+          };
           favorite_config_option_values = {
             mode = [ "auto-approve" ];
           };
           default_config_options = {
             mode = "auto-approve";
           };
-          type = "registry";
         };
       };
 

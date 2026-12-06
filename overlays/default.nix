@@ -4,39 +4,31 @@
     unstable = import inputs.nixpkgs-unstable {
       inherit (prev.stdenv.hostPlatform) system;
       config.allowUnfree = true;
-      overlays = [
-        (_: usuper: {
-          mistral-vibe = usuper.mistral-vibe.overridePythonAttrs (old: {
-            doCheck = false;
-            passthru = old.passthru // {
-              vibe-rs = old.passthru.vibe-rs.overrideAttrs (vibeOld: {
-                buildInputs = vibeOld.buildInputs ++ [ usuper.aws-lc ];
-              });
-            };
-          });
-        })
-      ];
     };
 
     cosmic-ext-alternative-startup = final.callPackage ../pkgs/cosmic-ext-alternative-startup.nix { };
-  })
 
-  (final: prev: {
-    dotnetCorePackages = prev.dotnetCorePackages.overrideScope (
-      _sfinal: sprev:
-      prev.lib.mapAttrs (
-        _name: val:
-          if (prev.lib.hasInfix "-wrapped-" (val.name or "")) && val ? outPath then
-            val.overrideAttrs (old: {
-              nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.makeWrapper ];
-              postFixup = (old.postFixup or "") + ''
-                rm -f "$out/bin/dotnet"
-                makeWrapper "$src/share/dotnet/dotnet" "$out/bin/dotnet" --unset LD_LIBRARY_PATH
-              '';
+
+    mistral-vibe =
+      let
+        vibe = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.mistral-vibe;
+      in
+      vibe.overridePythonAttrs (old: {
+        dependencies = map (
+          dep:
+          if (dep.pname or "") == "agent-client-protocol" then
+            dep.overridePythonAttrs (_: {
+              version = "0.12.1";
+              src = final.fetchFromGitHub {
+                owner = "agentclientprotocol";
+                repo = "python-sdk";
+                tag = "0.12.1";
+                hash = "sha256-GBMzhDHOiXGQDyHtDEBpGL4SH/I16Zh/QMePhiLHJSE=";
+              };
             })
           else
-            val
-      ) sprev
-    );
+            dep
+        ) (old.dependencies or [ ]);
+      });
   })
 ]

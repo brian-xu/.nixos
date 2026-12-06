@@ -37,8 +37,7 @@
     ruff
     prek
     nodejs_22
-    pkgs.unstable.mistral-vibe
-    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.csharpier
+    pkgs.mistral-vibe
   ];
 
   programs.git = {
