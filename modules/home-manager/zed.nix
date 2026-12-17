@@ -2,12 +2,12 @@
   lib,
   pkgs,
   inputs,
+  config,
   ...
 }:
 
 let
   zed = pkgs.unstable.zed-editor-fhs;
-  vibe = pkgs.mistral-vibe;
 in
 {
   programs.zed-editor = {
@@ -35,7 +35,8 @@ in
       agent_servers = {
         "mistral-vibe" = {
           type = "custom";
-          command = lib.getExe' vibe "vibe-acp";
+
+          command = "/etc/profiles/per-user/${config.home.username}/bin/vibe-acp";
           args = [ ];
           env = {
             LD_LIBRARY_PATH = "";
@@ -44,6 +45,8 @@ in
             mode = [ "auto-approve" ];
           };
           default_config_options = {
+            model = "mistral-large-4-0";
+            thinking = "high";
             mode = "auto-approve";
           };
         };

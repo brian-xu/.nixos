@@ -19,6 +19,7 @@ jobs:
       - id: update_flake
         uses: DeterminateSystems/update-flake-lock@main
         with:
+          inputs: "nixpkgs nixpkgs-unstable nixos-hardware home-manager sops-nix disko niri subtui latchshot treefmt-nix llm-agents"
           pr-title: "Update Nix flake inputs" # Title of PR to be created
           pr-labels: |                  # Labels to be set on the PR
             dependencies

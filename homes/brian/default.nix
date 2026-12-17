@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  config,
   ...
 }:
 {
@@ -10,7 +11,22 @@
   ];
 
   programs.firefox.enable = true;
-  programs.nixcord.enable = true;
+  programs.nixcord = {
+    enable = true;
+    discord.electron = {
+      enable = true;
+      clientMod = "vencord";
+    };
+  };
+
+  assertions = [
+    {
+      assertion =
+        config.programs.nixcord.finalPackage ? discord
+        && builtins.pathExists "${config.programs.nixcord.finalPackage.discord}/bin/discord";
+      message = "nixcord finalPackage.discord no longer provides bin/discord - Discord would vanish from PATH again";
+    }
+  ];
 
   home.sessionPath = [
     "$HOME/.local/bin"
