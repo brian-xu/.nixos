@@ -19,5 +19,9 @@ let
   };
 in
 {
-  home.packages = [ treefmtEval.config.build.wrapper ];
+  home.packages = [
+    treefmtEval.config.build.wrapper
+    csharpier
+    pkgs.editorconfig-checker
+  ];
 }

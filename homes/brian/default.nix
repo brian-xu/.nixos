@@ -36,6 +36,7 @@
     # util
     pkg-config
     nixfmt
+    nano
     nerd-fonts.monaspace
     ffmpeg
     krabby
@@ -59,6 +60,7 @@
   programs.git = {
     enable = true;
     settings = {
+      core.editor = "nano";
       user = {
         name = "Brian Xu";
         email = "brian@brian-xu.com";
