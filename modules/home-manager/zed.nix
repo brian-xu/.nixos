@@ -45,7 +45,7 @@ in
             mode = [ "auto-approve" ];
           };
           default_config_options = {
-            model = "mistral-large-4-0";
+            model = "mistral-5-0-flash";
             thinking = "high";
             mode = "auto-approve";
           };
